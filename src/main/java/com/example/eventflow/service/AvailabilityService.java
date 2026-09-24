@@ -10,6 +10,7 @@ import com.example.eventflow.repository.AvailabilityRepository;
 import com.example.eventflow.repository.ProviderRepository;
 import com.example.eventflow.repository.UserRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -52,6 +53,7 @@ public class AvailabilityService {
         return AvailabilityResponse.fromEntity(saved);
     }
 
+    @Transactional(readOnly = true)
     public List<AvailabilityResponse> getAvailabilityForProvider(Long providerId) {
         return availabilityRepository.findByProviderId(providerId).stream()
                 .map(AvailabilityResponse::fromEntity)
